@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सफर विद यात्री - चैटबॉट</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .chat-container { width: 100%; max-width: 400px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+        .chat-box { height: 350px; overflow-y: scroll; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 10px; display: flex; flex-direction: column; }
+        .message { margin: 8px 0; padding: 10px; border-radius: 5px; max-width: 80%; }
+        .bot { background: #e2f0cb; align-self: flex-start; }
+        .user { background: #d5e8ed; align-self: flex-end; }
+        .input-box { display: flex; gap: 5px; }
+        .input-box input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        .input-box button { padding: 8px 15px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <h3>सफर विद यात्री (MP Tours) 🎒</h3>
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">नमस्कार! 'सफर विद यात्री' में आपका स्वागत है। आप किस जगह के बारे में जानना चाहते हैं? (पचमढ़ी, उज्जैन, भोपाल फोर्ट)</div>
+    </div>
+    <div class="input-box">
+        <input type="text" id="userInput" placeholder="यहाँ अपना सवाल लिखें...">
+        <button onclick="handleUserMessage()">भेजें</button>
+    </div>
+</div>
+
+<script>
+    function handleUserMessage() {
+        const inputField = document.getElementById('userInput');
+        const chatBox = document.getElementById('chatBox');
+        let userText = inputField.value.trim();
+        if(userText === "") return;
+
+        // यूजर का मैसेज दिखाएं
+        let userDiv = document.createElement('div');
+        userDiv.className = 'message user';
+        userDiv.innerText = userText;
+        chatBox.appendChild(userDiv);
+        inputField.value = "";
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        // बॉट का ऑटो-रिप्लाई लॉजिक
+        setTimeout(() => {
+            let botDiv = document.createElement('div');
+            botDiv.className = 'message bot';
+            
+            let lowerText = userText.toLowerCase();
+            if(lowerText.includes('पचमढ़ी') || lowerText.includes('pachmarhi')) {
+                botDiv.innerText = "पचमढ़ी पैकेज: भोपाल से 200 किमी, 2 रात/3 दिन का खर्च ₹3500-₹5000 प्रति व्यक्ति (भोजन और पानी सहित)। क्या आप बुक करना चाहते हैं?";
+            } else if(lowerText.includes('उज्जैन') || lowerText.includes('ujjain')) {
+                botDiv.innerText = "उज्जैन महाकाल टूर: भोपाल से 190 किमी, महाकाल दर्शन और कैब सुविधा के साथ ₹4500 प्रति व्यक्ति।";
+            } else {
+                botDiv.innerText = "धन्यवाद! अधिक जानकारी के लिए हमें Instagram (@safar_with_yatri) पर मैसेज करें या अपना नंबर दें।";
+            }
+            
+            chatBox.appendChild(botDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
